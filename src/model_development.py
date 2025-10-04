@@ -7,10 +7,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.model_selection import cross_val_score, StratifiedKFold
 import optuna
 import joblib
-import yaml
 import json
-with open("params.yaml") as f:
-            config = yaml.safe_load(f)
 # training data path
 train_path = 'data/train.csv'
 # model save path
@@ -81,5 +78,8 @@ if __name__ == "__main__":
     # Save best model
     joblib.dump(best_pipeline, model_path)
     with open("best_model_metrics.json", "w") as f:
-        json.dump(best_trial, f, indent=4)
-    print("Best model saved to:", model_path)
+        json.dump({
+            "value": best_trial.value,
+            "params": best_trial.params,
+            "number": best_trial.number
+        }, f, indent=4)

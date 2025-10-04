@@ -1,0 +1,110 @@
+schema: '2.0'
+stages:
+  test_stage:
+    cmd: python src/test.py
+    deps:
+    - path: src/test.py
+      hash: md5
+      md5: 8db74242405b3ba4844a327db15c22dd
+      size: 128
+    outs:
+    - path: data/test2.csv
+      hash: md5
+      md5: 427a8d6c3939ab0ace09d875aedd360c
+      size: 24
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 54ef9da4ec60873070d6c3a3c6315982
+      size: 1282
+    - path: src/postgresql.py
+      hash: md5
+      md5: 4db2599427f18d85e6131477089ef4e5
+      size: 423
+    outs:
+    - path: data/bikes.csv
+      hash: md5
+      md5: 245f321280c8dcedbdddcacd4aafef48
+      size: 16835
+    - path: data/maintenance_records.csv
+      hash: md5
+      md5: 13bed05ee50e15899ded9682e088dae4
+      size: 90928
+    - path: data/rides.csv
+      hash: md5
+      md5: eaf7182a3327cfc7e46ea881300f190d
+      size: 878066
+  feature_construction:
+    cmd: python src/features_construction.py
+    deps:
+    - path: data/bikes.csv
+      hash: md5
+      md5: 245f321280c8dcedbdddcacd4aafef48
+      size: 16835
+    - path: data/maintenance_records.csv
+      hash: md5
+      md5: 13bed05ee50e15899ded9682e088dae4
+      size: 90928
+    - path: data/rides.csv
+      hash: md5
+      md5: eaf7182a3327cfc7e46ea881300f190d
+      size: 878066
+    - path: src/features_construction.py
+      hash: md5
+      md5: e7cff66963da3ffda2af2bdcb8912225
+      size: 5347
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: d0dc594cbe59f5c19a97d06153884a6b
+      size: 383402
+    - path: data/train.csv
+      hash: md5
+      md5: f8ac341e99e115858ab08ce992b1323e
+      size: 1536705
+  model_development:
+    cmd: python src/model_development.py
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: f8ac341e99e115858ab08ce992b1323e
+      size: 1536705
+    - path: src/model_development.py
+      hash: md5
+      md5: c8571a2baf606e395eba750754adbb0d
+      size: 2856
+    outs:
+    - path: best_model_metrics.json
+      hash: md5
+      md5: 1e8e64db646a07fd503b8af6599b8109
+      size: 274
+    - path: model/bike_maintenance_model.pkl
+      hash: md5
+      md5: c60e8413b66325d701dd74940a55b294
+      size: 1894499
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: d0dc594cbe59f5c19a97d06153884a6b
+      size: 383402
+    - path: model/bike_maintenance_model.pkl
+      hash: md5
+      md5: c60e8413b66325d701dd74940a55b294
+      size: 1894499
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 1e96839372a576a95dafb9e772449d94
+      size: 1827
+    outs:
+    - path: data/test_data_with_failure_probabilities.csv
+      hash: md5
+      md5: 628c11989fb9ff4010370ea8da2fe826
+      size: 393625
+    - path: evaluated_metrics.json
+      hash: md5
+      md5: f88682e22d9cda0c952c5af929c4e00a
+      size: 150
