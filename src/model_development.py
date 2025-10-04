@@ -17,7 +17,7 @@ def load_data(train_path):
     """Load training data from CSV file."""
     train_df = pd.read_csv(train_path)
     train_df.drop_duplicates(inplace=True,ignore_index=True)
-    X = train_df.iloc[:,1:-1]
+    X = train_df.iloc[:,2:-1]
     y = train_df.iloc[:,-1]
     return X, y
  

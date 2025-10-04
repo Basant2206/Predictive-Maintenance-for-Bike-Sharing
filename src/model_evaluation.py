@@ -8,13 +8,13 @@ import json
 test_path = 'data/test.csv'
 # model path
 model_path = 'model/bike_maintenance_model.pkl'
-def load_data(train_path):
+def load_data(test_path):
     """Load training data from CSV file."""
-    train_df = pd.read_csv(train_path)
-    train_df.drop_duplicates(inplace=True,ignore_index=True)
-    X = train_df.iloc[:,1:-1]
-    y = train_df.iloc[:,-1]
-    return X, y
+    test_df = pd.read_csv(test_path)
+    test_df.drop_duplicates(inplace=True,ignore_index=True)
+    X = test_df.iloc[:,2:-1]
+    y = test_df.iloc[:,-1]
+    return test_df, X, y
 
 # Load the saved pipeline
 def load_model(model_path):
@@ -42,7 +42,7 @@ def evaluate_model(pipeline, X, y):
     }
 if __name__ == "__main__":
     # Load data
-    X, y = load_data(test_path)
+    test_df, X, y = load_data(test_path)
     # Load model
     pipeline = load_model(model_path)
     # Evaluate model
@@ -52,7 +52,6 @@ if __name__ == "__main__":
 
     probs = pipeline.predict_proba(X)
     failure_probs = probs[:, 1]  # Probability of failure
-    X['label'] = y
-    X['failure_probability'] = failure_probs
-    X.to_csv('data/test_data_with_failure_probabilities.csv', index=False)
+    test_df['failure_probability'] = failure_probs
+    test_df.to_csv('data/test_data_with_failure_probabilities.csv', index=False)
 

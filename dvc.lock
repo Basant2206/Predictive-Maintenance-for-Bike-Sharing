@@ -53,58 +53,58 @@ stages:
       size: 878066
     - path: src/features_construction.py
       hash: md5
-      md5: e7cff66963da3ffda2af2bdcb8912225
-      size: 5347
+      md5: dbe4c07186d98a59296fdcf8ec2c96af
+      size: 5337
     outs:
     - path: data/test.csv
       hash: md5
-      md5: d0dc594cbe59f5c19a97d06153884a6b
-      size: 383402
+      md5: da91294e1b3d0aea7a9651fc27f564c6
+      size: 634378
     - path: data/train.csv
       hash: md5
-      md5: f8ac341e99e115858ab08ce992b1323e
-      size: 1536705
+      md5: de94146d52f1c25a40bc92c400180baf
+      size: 2536403
   model_development:
     cmd: python src/model_development.py
     deps:
     - path: data/train.csv
       hash: md5
-      md5: f8ac341e99e115858ab08ce992b1323e
-      size: 1536705
+      md5: de94146d52f1c25a40bc92c400180baf
+      size: 2536403
     - path: src/model_development.py
       hash: md5
-      md5: c8571a2baf606e395eba750754adbb0d
+      md5: 10f75b5d87f0d50ee1d53e86e5d075a7
       size: 2856
     outs:
     - path: best_model_metrics.json
       hash: md5
-      md5: 1e8e64db646a07fd503b8af6599b8109
-      size: 274
+      md5: 5bc8742b560014c9a06700c92c2a7f98
+      size: 273
     - path: model/bike_maintenance_model.pkl
       hash: md5
-      md5: c60e8413b66325d701dd74940a55b294
-      size: 1894499
+      md5: c0a8687159e9b621e312eeddf5d57a52
+      size: 1517269
   model_evaluation:
     cmd: python src/model_evaluation.py
     deps:
     - path: data/test.csv
       hash: md5
-      md5: d0dc594cbe59f5c19a97d06153884a6b
-      size: 383402
+      md5: da91294e1b3d0aea7a9651fc27f564c6
+      size: 634378
     - path: model/bike_maintenance_model.pkl
       hash: md5
-      md5: c60e8413b66325d701dd74940a55b294
-      size: 1894499
+      md5: c0a8687159e9b621e312eeddf5d57a52
+      size: 1517269
     - path: src/model_evaluation.py
       hash: md5
-      md5: 1e96839372a576a95dafb9e772449d94
-      size: 1827
+      md5: 799b4e0d869e29016303e78b52763f38
+      size: 1831
     outs:
     - path: data/test_data_with_failure_probabilities.csv
       hash: md5
-      md5: 628c11989fb9ff4010370ea8da2fe826
-      size: 393625
+      md5: 4796269b99db4616bac144e08b8e0ac5
+      size: 692857
     - path: evaluated_metrics.json
       hash: md5
-      md5: f88682e22d9cda0c952c5af929c4e00a
+      md5: 71ca0acefeaea2e8579756b7fa498090
       size: 150

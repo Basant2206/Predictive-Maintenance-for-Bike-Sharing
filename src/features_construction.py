@@ -132,7 +132,7 @@ if __name__ == "__main__":
     failures = df[df['component_failed'].notna()][['bike_id', 'maintenance_date']].drop_duplicates()
     # Step 3: Create labels
     df['label'] = df.apply(label_failure, axis=1)
-    df = df.drop(columns=['bike_id','record_id', 'maintenance_date', 'ride_id','ride_date','last_serviced_date','last_maintenance_date'])
+    df = df.drop(columns=['record_id', 'maintenance_date', 'ride_id','ride_date','last_serviced_date','last_maintenance_date'])
     train, test = train_test_split(df, test_size=0.2, random_state=42, stratify=df['label'])
     save_data(train, train_path)
     save_data(test, test_path)
