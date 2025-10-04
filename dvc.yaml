@@ -1,0 +1,47 @@
+stages:
+  test_stage:
+    cmd: python src/test.py
+    deps:
+    - src/test.py
+    outs:
+    - data/test2.csv
+
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - src/data_ingestion.py
+    - src/postgresql.py
+    outs:
+    - data/bikes.csv
+    - data/rides.csv
+    - data/maintenance_records.csv
+
+  feature_construction:
+    cmd: python src/features_construction.py
+    deps:
+    - src/features_construction.py
+    - data/bikes.csv
+    - data/rides.csv
+    - data/maintenance_records.csv
+    outs:
+    - data/train.csv
+    - data/test.csv
+
+  model_development:
+    cmd: python src/model_development.py
+    deps:
+    - src/model_development.py
+    - data/train.csv
+    outs:
+    - model/bike_maintenance_model.pkl
+    - best_model_metrics.json
+
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - src/model_evaluation.py
+    - data/test.csv
+    - model/bike_maintenance_model.pkl
+    outs:
+    - data/test_data_with_failure_probabilities.csv
+    - evaluated_metrics.json
