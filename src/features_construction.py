@@ -107,11 +107,22 @@ def days_since_last_serviced(df):
     return df
 
 # Create labels
-def label_failure(row):
+def label_failure(row,failures):
     bike_failures = failures[failures['bike_id'] == row['bike_id']]
     future_window = row['ride_date'] + pd.Timedelta(days=15)
     return int(any((bike_failures['maintenance_date'] > row['ride_date']) &
                    (bike_failures['maintenance_date'] <= future_window)))
+
+
+# feature construction
+def feature_construction(bikes, rides, maintenance_records):
+    df = join_data(bikes, rides, maintenance_records)
+    df = add_ride_date(df)
+    df = last_10_rides_avg_vibration(df)
+    df = total_km_since_last_maintenance(df)
+    df = rides_in_rain_and_days_since_last_serviced(df)
+    df = days_since_last_serviced(df)
+    return df    
 
 def save_data(df, path):
     """Save DataFrame to CSV."""
@@ -119,19 +130,15 @@ def save_data(df, path):
 
 if __name__ == "__main__":
     bikes, rides, maintenance_records = load_csv_data(bikes_path, rides_path, maintenance_records_path)
-    df = join_data(bikes, rides, maintenance_records)
-    df = add_ride_date(df)
-    df = last_10_rides_avg_vibration(df)
-    df = total_km_since_last_maintenance(df)
-    df = rides_in_rain_and_days_since_last_serviced(df)
-    df = days_since_last_serviced(df)
+    df = feature_construction(bikes, rides, maintenance_records)
+
     # Step 1: Convert dates
     df['ride_date'] = pd.to_datetime(df['ride_date'])
     df['maintenance_date'] = pd.to_datetime(df['maintenance_date'])
     # Step 2: Filter failure events
     failures = df[df['component_failed'].notna()][['bike_id', 'maintenance_date']].drop_duplicates()
     # Step 3: Create labels
-    df['label'] = df.apply(label_failure, axis=1)
+    df['label'] = df.apply(lambda row: label_failure(row, failures), axis=1)
     df = df.drop(columns=['record_id', 'maintenance_date', 'ride_id','ride_date','last_serviced_date','last_maintenance_date'])
     train, test = train_test_split(df, test_size=0.2, random_state=42, stratify=df['label'])
     save_data(train, train_path)

@@ -1,6 +1,11 @@
 import pandas as pd
-from postgresql import engine
+from sqlalchemy import create_engine
+from dotenv import load_dotenv
 import os
+
+load_dotenv()  # Loads variables from .env into environment
+# create engine
+engine = create_engine(os.getenv("DATABASE_URL"))
 
 os.makedirs("data", exist_ok=True)
 # opuput path
@@ -9,8 +14,6 @@ rides_path = 'data/rides.csv'
 maintenance_path = 'data/maintenance_records.csv'
 
 
-# create engine
-engine = engine()
 def get_tables(engine):
     """Fetch all tables from the PostgreSQL database and return them as pandas DataFrames."""
     # fetching tables

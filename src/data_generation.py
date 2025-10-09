@@ -2,7 +2,13 @@ import random
 import uuid
 import datetime
 import pandas as pd
-from postgresql import engine
+from sqlalchemy import create_engine
+from dotenv import load_dotenv
+import os
+
+load_dotenv()  # Loads variables from .env into environment
+# create engine
+engine = create_engine(os.getenv("DATABASE_URL"))
 
 # Parameters for create data
 NUM_BIKES = 300
