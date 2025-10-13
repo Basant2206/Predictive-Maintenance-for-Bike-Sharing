@@ -1,11 +1,4 @@
 stages:
-  test_stage:
-    cmd: python src/test.py
-    deps:
-    - src/test.py
-    outs:
-    - data/test2.csv
-
   data_ingestion:
     cmd: python src/data_ingestion.py
     deps:

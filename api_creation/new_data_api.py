@@ -3,10 +3,14 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, String, Float, Integer
 from sqlalchemy.orm import sessionmaker, declarative_base, Session
 import uuid
+from dotenv import load_dotenv
+import os
 
-# Database setup
-DATABASE_URL = "postgresql+psycopg2://postgres:santlal@localhost:5432/bikesharing"
-engine = create_engine(DATABASE_URL)
+load_dotenv()  # Loads variables from .env into environment
+# create engine
+engine = create_engine(os.getenv("DATABASE_URL"))
+
+
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
 

@@ -31,17 +31,14 @@ def get_bike_ids_sorted_by_risk() -> List[str]:
 
     result = (
         df.loc[df.groupby('bike_id')['failure_probability'].idxmax()]
-        [['bike_id', 'failure_probability']]
+        [['bike_id','component_failed', 'failure_probability']]
         .sort_values(by='failure_probability', ascending=False)
         .reset_index(drop=True)
     )
 
-    return result['bike_id'].tolist()
-ls = get_bike_ids_sorted_by_risk()
+    return result
+result = get_bike_ids_sorted_by_risk()
 
 
-
-with open('data/list.txt', 'w') as f:
-    for item in ls:
-        f.write(f"{item}\n")
+result.to_csv('data/predicted_component.csv',index=False)
 
