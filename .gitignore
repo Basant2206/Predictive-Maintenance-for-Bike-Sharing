@@ -2,7 +2,5 @@
 /evaluated_metrics.json
 data/
 model/
-src/postgresql.py
-front_end
 .env
 
