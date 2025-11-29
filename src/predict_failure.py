@@ -26,6 +26,8 @@ def get_bike_ids_sorted_by_risk() -> List[str]:
     df['label'] = df.apply(lambda row: label_failure(row, failures), axis=1)
 
     df = df.drop(columns=['record_id', 'maintenance_date', 'ride_id', 'ride_date', 'last_serviced_date', 'last_maintenance_date'])
+    
+
 
     df['failure_probability'] = model.predict_proba(df.iloc[:, 2:-1])[:, 1]
 
